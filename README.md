@@ -10,11 +10,11 @@ Feel free to ask any questions you might have before you start; we’ll do our b
 
 ## Requirements
 
-* [ ] Must be done in Ruby on Rails.
-* [ ] Accept an address and/or zipcode as input.
-* [ ] Retrieve forecast data for the given input. This should include, at minimum, the current temperature (Bonus points - Retrieve high/low and/or extended forecast).
-* [ ] Display the requested forecast details to the user.
-* [ ] Cache the forecast details for 30 minutes for all subsequent requests by input. Display an indicator if the result is pulled from the cache.
+* [x] Must be done in Ruby on Rails.
+* [x] Accept an address and/or zipcode as input.
+* [x] Retrieve forecast data for the given input. This should include, at minimum, the current temperature (Bonus points - Retrieve high/low and/or extended forecast).
+* [x] Display the requested forecast details to the user.
+* [x] Cache the forecast details for 30 minutes for all subsequent requests by input. Display an indicator if the result is pulled from the cache.
 
 ## Assumptions
 
