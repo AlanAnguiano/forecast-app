@@ -11,7 +11,7 @@ module Openweather
     end
 
     def one_call(lat:, lon:, exclude: nil, units:)
-      query = { lat:, lon:, appid: @api_key, units:}
+      query = { lat:, lon:, appid: @api_key, units: }
       query[:exclude] = exclude if exclude
 
       response = self.class.get("/data/3.0/onecall", query:)

@@ -11,5 +11,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "forecast#index"
-  resources :forecast, only: [:index]
+  resources :forecast, only: [ :index ]
 end

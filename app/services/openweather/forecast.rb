@@ -6,7 +6,7 @@ module Openweather
 
     def for_address_or_zip(input, country: "US", units: "metric")
       coords = resolve_coordinates(input, country:)
-      cache_key = "forecast:#{coords[:lat]}:#{coords[:lon]}:#{units}"
+      cache_key = "forecast:#{ coords[:lat] }:#{ coords[:lon] }:#{ units }"
 
       from_cache = Rails.cache.exist?(cache_key)
       data = Rails.cache.fetch(cache_key, expires_in: 30.minutes) do
@@ -29,7 +29,7 @@ module Openweather
         res = @client.geocode_direct(q: query, limit: 1)
         raise Openweather::Error, "Address '#{query}' not found" unless res.code == 200 && res.parsed_response.any?
         data = res.parsed_response.first
-        { lat: data["lat"], lon: data["lon"], name: [data["name"], data["state"], data["country"]].compact.join(", ") }
+        { lat: data["lat"], lon: data["lon"], name: [ data["name"], data["state"], data["country"] ].compact.join(", ") }
       end
     end
 
