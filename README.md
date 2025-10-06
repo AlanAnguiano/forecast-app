@@ -25,3 +25,14 @@ Feel free to ask any questions you might have before you start; we’ll do our b
 ## Retrieving forecast data
 
 There are several APIs you can use. We’ve used [OpenWeather](https://openweathermap.org/api) (free) and [AccuWeather](https://developer.accuweather.com) (paid with a free plan) in the past.
+
+
+## How to Run The code
+
+- Clone the repository
+- Run ``bundle install``
+- Then setup the database with: ``bin/rails db:setup``
+- Run migrations to create the databases ``bin/rails db:migrate``
+* Note: even if the migrations or database are not being used, those are required to run rails
+* Note: You will need the *master.key* in order to fetch correctly the api
+- last run: ``bin/dev``
