@@ -4,13 +4,13 @@ module Openweather
       @client = Openweather::Client.new
     end
 
-    def for_address_or_zip(input, country: "US")
+    def for_address_or_zip(input, country: "US", units: "metric")
       coords = resolve_coordinates(input, country:)
-      cache_key = "forecast:#{coords[:lat]}:#{coords[:lon]}"
+      cache_key = "forecast:#{coords[:lat]}:#{coords[:lon]}:#{units}"
 
       from_cache = Rails.cache.exist?(cache_key)
       data = Rails.cache.fetch(cache_key, expires_in: 30.minutes) do
-        @client.one_call(lat: coords[:lat], lon: coords[:lon], exclude: "minutely,hourly,alerts")
+        @client.one_call(lat: coords[:lat], lon: coords[:lon], exclude: "minutely,hourly,alerts", units: units)
       end
 
       build_result(coords, data, from_cache)

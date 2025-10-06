@@ -10,8 +10,8 @@ module Openweather
       @api_key = Rails.application.credentials.dig(:openweather, :api_key)
     end
 
-    def one_call(lat:, lon:, exclude: nil)
-      query = { lat:, lon:, appid: @api_key}
+    def one_call(lat:, lon:, exclude: nil, units:)
+      query = { lat:, lon:, appid: @api_key, units:}
       query[:exclude] = exclude if exclude
 
       response = self.class.get("/data/3.0/onecall", query:)
